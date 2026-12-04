@@ -38,11 +38,7 @@ export type UserChatMessage = ChatMessage & {
  * - not-app-user: they have a Bazaar account but have never used Banter
  */
 export type PeerStatus =
-  | "loading"
-  | "ok"
-  | "pending"
-  | "not-app-user"
-  | "error";
+  "loading" | "ok" | "pending" | "not-app-user" | "error";
 
 /** A message of mine that is still being sent, or could not be sent. */
 export type OutgoingMessage = {
