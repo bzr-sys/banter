@@ -2,7 +2,7 @@
 
 A one-to-one messaging app, built as a [Bazaar](https://bzr.dev) example app. There is no app backend: each person stores the messages they send in their own Bazaar database and gives the recipient read access through Bazaar permissions.
 
-**Live app: https://banter.bzr.dev/**
+**Live app: https://banter.bzr-apps.dev/**
 
 ## Features
 
@@ -72,6 +72,6 @@ Notes:
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/build_chat.yml`. It builds the app with the production Bazaar app ID (`VITE_APP_ID`) and publishes `dist/` to GitHub Pages at https://banter.bzr.dev/.
+Every push to `main` runs `.github/workflows/build_chat.yml`. It builds the app with the production Bazaar app ID (`VITE_APP_ID`) and publishes `dist/` to GitHub Pages at https://banter.bzr-apps.dev/.
 
 The Pages path is set by `base` in `vite.config.ts`. If you deploy somewhere else, change `base`, and register the new URL as a redirect URI for the app in the [Bazaar dashboard](https://cloud.bzr.dev).
