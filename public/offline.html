@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#181818" />
+    <title>Banter: offline</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: system-ui, sans-serif;
+        color: #ececec;
+        background: #1c1c1c;
+        text-align: center;
+      }
+      main {
+        padding: 1.5rem;
+      }
+      svg {
+        width: 72px;
+        height: 72px;
+      }
+      h1 {
+        font-size: 1.25rem;
+        margin: 1rem 0 0.5rem;
+      }
+      p {
+        margin: 0 0 1.5rem;
+        color: #a3a3a3;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        padding: 0.6rem 1.2rem;
+        color: #ececec;
+        border: 1px solid #ececec;
+        border-radius: 0.5rem;
+        background: transparent;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 256 256"
+      >
+        <rect width="256" height="256" fill="#181818" />
+        <path
+          d="M68 58h88a30 30 0 0 1 30 30v26a30 30 0 0 1-30 30H92l-30 26 4-27a30 30 0 0 1-28-29V88a30 30 0 0 1 30-30z"
+          fill="#eabf7d"
+        />
+        <path
+          d="M188 106h-76a30 30 0 0 0-30 30v24a30 30 0 0 0 30 30h52l30 26-4-27a30 30 0 0 0 28-29v-24a30 30 0 0 0-30-30z"
+          fill="#db9a59"
+          stroke="#181818"
+          stroke-width="10"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <h1>You're offline</h1>
+      <p>Banter needs a connection. It opens again once you're back online.</p>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </main>
+    <script>
+      // "online" can fire before requests get through: reload once one does
+      window.addEventListener("online", async () => {
+        for (let i = 0; i < 10; i++) {
+          try {
+            await fetch(location.href, { cache: "no-store" });
+            return location.reload();
+          } catch {
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
