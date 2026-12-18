@@ -6,6 +6,7 @@ import AccountMenu from "@/components/AccountMenu.vue";
 import UserAvatar from "@/components/UserAvatar.vue";
 import { useContactsStore } from "@/stores/contacts";
 import { useIndividualChatsStore, type Chat } from "@/stores/individualChats";
+import { usePushStore } from "@/stores/push";
 import { useUsersStore } from "@/stores/users";
 import { listTime, now } from "@/utils/time";
 
@@ -18,6 +19,7 @@ const emit = defineEmits<{
 const contactsStore = useContactsStore();
 const chatsStore = useIndividualChatsStore();
 const usersStore = useUsersStore();
+const push = usePushStore();
 
 const chatlessContacts = computed(() =>
   contactsStore.contacts.filter((c: Contact) => !chatsStore.myChats[c.user.id]),
@@ -66,6 +68,36 @@ function subtitle(c: Chat): string {
         New chat
       </button>
       <AccountMenu class="md:hidden" compact />
+    </div>
+
+    <div
+      v-if="push.supported && push.enabled === false && !push.dismissed"
+      class="mx-4 mb-3 flex flex-col gap-2.5 rounded-bzr border border-bzr-line bg-bzr-field p-3"
+    >
+      <span>Get notified of new messages, also with Banter closed.</span>
+      <span
+        v-if="push.error"
+        class="text-[13px] text-bzr-danger"
+        role="alert"
+        >{{ push.error }}</span
+      >
+      <span class="flex gap-2">
+        <button
+          type="button"
+          class="h-9 rounded-bzr bg-bzr-primary px-3 font-semibold text-bzr-bg hover:bg-bzr-gold disabled:opacity-50"
+          :disabled="push.busy"
+          @click="push.enable()"
+        >
+          Turn on notifications
+        </button>
+        <button
+          type="button"
+          class="h-9 rounded-bzr px-3 text-bzr-soft hover:bg-bzr-hover"
+          @click="push.dismiss()"
+        >
+          Not now
+        </button>
+      </span>
     </div>
 
     <!-- S3: no chats yet -->

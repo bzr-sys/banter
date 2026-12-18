@@ -110,6 +110,11 @@ export const useIndividualChatsStore = defineStore("individualChats", () => {
    * message keeps the chat from turning unread again on the next load.
    */
   async function markRead(userId: string) {
+    // Read here: off the dashboard too
+    bzr.notifications
+      .list({ senderId: userId })
+      .then((ns) => Promise.all(ns.map((n) => bzr.notifications.hide(n.id))))
+      .catch((err) => console.error("Cannot hide notifications:", err));
     const mine = myChats.value[userId];
     if (!mine) {
       return;
@@ -337,6 +342,14 @@ export const useIndividualChatsStore = defineStore("individualChats", () => {
         lastMessage: ts,
         unread: false,
       });
+      // Their devices show it even with Banter closed (if they turned push on)
+      bzr.notifications
+        .create({
+          recipientId: userId,
+          message: message.length > 250 ? `${message.slice(0, 249)}…` : message,
+          path: `${import.meta.env.BASE_URL}?chat=${usersStore.user.id}`,
+        })
+        .catch((err) => console.error("Cannot notify:", err));
       return true;
     } catch (err) {
       console.error("Cannot post message:", err);

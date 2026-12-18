@@ -10,6 +10,7 @@ A one-to-one messaging app, built as a [Bazaar](https://bzr.dev) example app. Th
 - Start a chat with any Bazaar user through the user search popup (**+**), or pick one of your Bazaar contacts
 - Send and receive messages in real time
 - Chats are sorted by latest message, and new incoming messages are marked as unread
+- Notifications for new messages, also with Banter closed (turn them on per device)
 
 ## How it uses Bazaar
 
@@ -22,6 +23,7 @@ A one-to-one messaging app, built as a [Bazaar](https://bzr.dev) example app. Th
 | Contexts                         | Reads the other person's messages from their database                                                                                                 |
 | Subscriptions                    | Live updates for chats and messages                                                                                                                   |
 | Social API                       | Contacts and the user search popup                                                                                                                    |
+| Notifications and push           | Each message notifies the recipient; `public/sw.js` shows it on devices where they turned push on. Opening the chat hides its notifications           |
 
 A conversation is the two `message_` collections merged by timestamp. The Bazaar setup is in `src/bazaar.ts`, and the chat logic is in `src/stores/individualChats.ts`.
 
