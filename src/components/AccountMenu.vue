@@ -3,12 +3,14 @@ import { ref } from "vue";
 
 import UserAvatar from "@/components/UserAvatar.vue";
 import { useAuthStore } from "@/stores/auth";
+import { usePushStore } from "@/stores/push";
 import { useUsersStore } from "@/stores/users";
 
 withDefaults(defineProps<{ compact?: boolean }>(), { compact: false });
 
 const authStore = useAuthStore();
 const usersStore = useUsersStore();
+const push = usePushStore();
 const open = ref(false);
 </script>
 
@@ -63,6 +65,24 @@ const open = ref(false);
             >@{{ usersStore.user.handle }}</span
           >
         </div>
+        <button
+          v-if="push.supported && push.enabled !== null"
+          type="button"
+          role="menuitem"
+          class="rounded-bzr px-2.5 py-3 text-left font-semibold hover:bg-bzr-hover disabled:opacity-50"
+          :disabled="push.busy"
+          @click="push.enabled ? push.disable() : push.enable()"
+        >
+          {{
+            push.enabled ? "Turn off notifications" : "Turn on notifications"
+          }}
+        </button>
+        <span
+          v-if="push.error && push.dismissed"
+          class="px-2.5 pb-2 text-[13px] text-bzr-danger"
+          role="alert"
+          >{{ push.error }}</span
+        >
         <button
           type="button"
           role="menuitem"
