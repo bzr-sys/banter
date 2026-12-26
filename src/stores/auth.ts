@@ -5,6 +5,7 @@ import { bzr } from "@/bazaar";
 import { useUsersStore } from "./users";
 import { useContactsStore } from "./contacts";
 import { useIndividualChatsStore } from "./individualChats";
+import { usePushStore } from "./push";
 
 export const useAuthStore = defineStore("auth", () => {
   // True while a stored token is being used to connect and load chats.
@@ -28,6 +29,7 @@ export const useAuthStore = defineStore("auth", () => {
       await individualChatsStore.sync();
 
       authenticated.value = true;
+      usePushStore().check().catch(console.error);
     } catch (e: unknown) {
       console.error("Error during auto signin", e);
     } finally {

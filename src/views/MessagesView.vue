@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 
 import AccountMenu from "@/components/AccountMenu.vue";
 import BanterLogo from "@/components/BanterLogo.vue";
@@ -21,6 +21,16 @@ async function openChat(userId: string) {
   newChat.value = false;
   await chatsStore.loadChat(userId);
 }
+
+// A notification opens its chat: ?chat=<sender>
+onMounted(() => {
+  const url = new URL(location.href);
+  const chat = url.searchParams.get("chat");
+  if (!chat) return;
+  url.searchParams.delete("chat");
+  history.replaceState(history.state, "", url);
+  void openChat(chat);
+});
 
 function startNewChat() {
   chatsStore.closeChat();
